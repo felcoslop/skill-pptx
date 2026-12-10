@@ -1,0 +1,15 @@
+{
+  "urls": { "site": "https://acme.com.br/", "ig": "https://www.instagram.com/acme/", "tel": "tel:+5500000000000",
+            "wa": "https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento." , "mail": "mailto:contato@acme.com.br" },
+  "rules": [
+    {"slide": "capa", "selector": ".lk-tel", "url": "tel"},
+    {"slide": "capa", "selector": ".lk-ig", "url": "ig"},
+    {"slide": "capa", "selector": ".lk-site", "url": "site"},
+    {"slide": "*", "selector": ".footer-txt", "url": "site"},
+    {"slide": "etapas", "selector": ".cta-pill", "url": "wa"},
+    {"slide": "contato", "selector": ".ct", "nth": 0, "url": "wa"},
+    {"slide": "contato", "selector": ".ct", "nth": 1, "url": "ig"},
+    {"slide": "contato", "selector": ".ct", "nth": 2, "url": "site"},
+    {"slide": "contato", "selector": ".ct", "nth": 3, "url": "mail"}
+  ]
+}

@@ -1,0 +1,6 @@
+playwright
+pypdf
+pikepdf
+pillow
+qrcode
+opencv-python-headless

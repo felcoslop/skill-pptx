@@ -1,0 +1,10 @@
+{
+  "name": "skill-pptx",
+  "description": "Skill oficial de geração de apresentações (slides 16:9 em HTML com design system por tema e exportação para PDF com links clicáveis)",
+  "version": "1.0.0",
+  "author": {
+    "name": "felcoslop"
+  },
+  "keywords": ["slides", "deck", "apresentacao", "pptx", "pdf", "design-system"],
+  "skills": ["./skills/sys-deck"]
+}

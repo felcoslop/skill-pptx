@@ -1,0 +1,36 @@
+/* Tema: referência original do sistema (azul-marinho + amarelo solar)
+   Azul-marinho #012667 · Amarelo solar #FCC60E · Branco #F1F5FF · Azul vibrante #1357B2 */
+:root {
+  --font: 'Poppins';
+
+  /* marca */
+  --brand: #012667;          /* superfície escura principal E cor de texto forte */
+  --brand-raised: #0B3480;   /* caixa de ícone sobre --brand */
+  --brand-line: #22448A;     /* fio divisor sobre --brand */
+  --brand-rgb: 1, 38, 103;   /* mesmo valor de --brand em RGB (para gradientes/scrims) */
+  --accent: #FCC60E;         /* destaque: números, ícones, botões, barras */
+  --accent-rgb: 252, 198, 14;
+  --secondary: #1357B2;      /* eyebrows e rótulos sobre fundo claro */
+
+  /* superfícies claras */
+  --bg: #F1F5FF;             /* fundo de slide claro */
+  --surface: #FBFCFF;        /* cards, chips */
+  --tint: #E6ECF8;           /* placeholders, avatares */
+  --line: #D9E1F2;           /* bordas e divisores */
+  --line-2: #C6D2EA;
+  --line-strong: #8A9BC2;
+
+  /* texto sobre claro */
+  --body: #3A4A6B;
+  --muted: #56658A;
+
+  /* texto sobre --brand (escuro) */
+  --on-brand: #FBFCFF;
+  --on-brand-2: #DCE4F5;
+  --on-brand-3: #C9D4EE;
+  --on-brand-4: #A9B8DC;
+
+  /* texto sobre --accent */
+  --on-accent: #012667;
+  --on-accent-2: #2B4377;
+}

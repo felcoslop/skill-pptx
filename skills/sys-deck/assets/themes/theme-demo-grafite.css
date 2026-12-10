@@ -1,0 +1,13 @@
+/* Tema DEMO (só para provar a troca de paleta): grafite + verde-limão.
+   Não é de nenhuma marca. Use como segundo exemplo de preenchimento. */
+:root {
+  --font: 'Inter';
+  --brand: #1A2230; --brand-raised: #263246; --brand-line: #3A4A63; --brand-rgb: 26, 34, 48;
+  --accent: #B6F23A; --accent-rgb: 182, 242, 58;
+  --secondary: #2D5BD6;
+  --bg: #F4F6F8; --surface: #FFFFFF; --tint: #E8ECF1;
+  --line: #DDE3EA; --line-2: #C9D2DD; --line-strong: #8F9DB0;
+  --body: #3B4659; --muted: #5A6578;
+  --on-brand: #FFFFFF; --on-brand-2: #E1E7EF; --on-brand-3: #C7D0DC; --on-brand-4: #A8B4C4;
+  --on-accent: #1A2230; --on-accent-2: #34425A;
+}

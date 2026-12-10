@@ -1,0 +1,24 @@
+{
+  "name": "skill-pptx",
+  "id": "skill-pptx",
+  "owner": {
+    "name": "felcoslop"
+  },
+  "metadata": {
+    "description": "Skill oficial de geração de apresentações",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "skill-pptx",
+      "source": "./",
+      "description": "Gera decks 16:9 em HTML com design system por tema e exporta PDF com links clicáveis, compatível com iPhone",
+      "version": "1.0.0",
+      "author": {
+        "name": "felcoslop"
+      },
+      "keywords": ["slides", "deck", "apresentacao", "pptx", "pdf", "design-system"],
+      "category": "productivity"
+    }
+  ]
+}

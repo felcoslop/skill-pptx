@@ -1,0 +1,38 @@
+/* Tema NOVO — copie este arquivo para themes/theme-<marca>.css e preencha.
+   Regra de ouro: NÃO invente cores. Leia os tokens do repositório de UI da marca
+   (ver references/adapt-to-ui-repo.md) e mapeie cada slot abaixo.
+   Depois rode:  python scripts/check_contrast.py assets/themes/theme-<marca>.css  */
+:root {
+  --font: 'FONTE-DA-MARCA';          /* ex.: Inter, Poppins… (carregar em deck.json > fonts) */
+
+  /* marca */
+  --brand: #______;           /* cor escura principal: fundos escuros E texto forte */
+  --brand-raised: #______;    /* ~6–8% mais claro que --brand (caixa de ícone sobre --brand) */
+  --brand-line: #______;      /* ~14% mais claro que --brand (divisor sobre --brand) */
+  --brand-rgb: R, G, B;       /* --brand em RGB, separado por vírgulas */
+  --accent: #______;          /* cor de destaque (CTA, números, ícones sobre --brand) */
+  --accent-rgb: R, G, B;
+  --secondary: #______;       /* eyebrow sobre fundo claro (contraste ≥ 4.5:1 com --bg) */
+
+  /* superfícies claras */
+  --bg: #______;              /* fundo de slide claro */
+  --surface: #______;         /* cards (mais claro/limpo que --bg) */
+  --tint: #______;            /* placeholders */
+  --line: #______;            /* bordas e divisores sobre claro */
+  --line-2: #______;
+  --line-strong: #______;
+
+  /* texto sobre claro */
+  --body: #______;            /* parágrafos (≥ 7:1 com --bg se possível) */
+  --muted: #______;           /* legendas (≥ 4.5:1 com --bg e --surface) */
+
+  /* texto sobre --brand */
+  --on-brand: #______;
+  --on-brand-2: #______;
+  --on-brand-3: #______;
+  --on-brand-4: #______;      /* o mais fraco; ainda ≥ 4.5:1 com --brand */
+
+  /* texto sobre --accent */
+  --on-accent: #______;       /* geralmente = --brand */
+  --on-accent-2: #______;
+}

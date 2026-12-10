@@ -1,0 +1,253 @@
+/* base.css — estrutura do sistema de slides (1920×1080, 16:9)
+   NÃO tem cor fixa: toda cor vem de variáveis definidas em themes/theme-*.css.
+   Escala tipográfica: 96 / 64 / 40 / 28 / 24 (nada abaixo de 24px).
+   Espaçamento: múltiplos de 8 (8·16·24·32·40·48·64·128). */
+
+body { font-family: var(--font), Arial, sans-serif; color: var(--brand); }
+
+section { box-sizing: border-box; padding: 128px; display: flex; flex-direction: column; gap: 40px; font-family: var(--font), Arial, sans-serif; color: var(--brand); }
+.pad-foot { padding: 128px 128px 160px; }
+.bg-light { background: var(--bg); }
+.bg-white { background: var(--surface); }
+.bg-navy { background: var(--brand); color: var(--on-brand); }
+
+/* Movimento: entrada suave, escalonada */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.anim { animation: rise 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+
+/* Tipografia base */
+.head { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; line-height: 1.2; color: var(--secondary); }
+.bg-navy .eyebrow { color: var(--accent); }
+.panel .eyebrow-y { color: var(--accent); }
+.title { font-size: 64px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; color: var(--brand); }
+.lead { font-size: 28px; line-height: 1.5; color: var(--body); }
+.body { font-size: 24px; line-height: 1.5; color: var(--body); }
+.grow { flex: 1; }
+a { color: var(--accent); text-decoration: none; }
+
+/* Rodapé */
+.footer { position: absolute; left: 128px; top: 984px; width: 1664px; height: 32px; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { width: 69px; height: 32px; }
+.footer-txt { font-size: 24px; line-height: 1; color: var(--muted); }
+
+/* Fotos de fundo */
+.bleed { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+
+/* 1 · Capa */
+.cover { justify-content: space-between; gap: 32px; }
+.scrim-cover { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(180deg, rgba(var(--brand-rgb),0.55) 0%, rgba(var(--brand-rgb),0.05) 30%, rgba(var(--brand-rgb),0.35) 55%, rgba(var(--brand-rgb),0.95) 100%); }
+.cover-logo { width: 258px; height: 120px; }
+.cover-main { width: 1040px; display: flex; flex-direction: column; gap: 24px; }
+.bar-y { width: 96px; height: 8px; border-radius: 4px; background: var(--accent); }
+.cover-title { font-size: 96px; font-weight: 700; line-height: 1.05; letter-spacing: -2px; color: var(--on-brand); }
+.cover-tag { font-size: 40px; font-weight: 400; line-height: 1.3; color: var(--on-brand); }
+.cover-foot { font-size: 24px; line-height: 1.4; color: var(--on-brand-3); }
+
+/* 2 · Quem somos */
+.split { flex: 1; min-height: 0; display: flex; gap: 64px; }
+.col-text { width: 740px; display: flex; flex-direction: column; gap: 40px; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.selo { display: flex; align-items: center; gap: 24px; background: var(--accent); border-radius: 20px; padding: 28px 32px; }
+.selo-ico { width: 72px; height: 72px; flex-shrink: 0; border-radius: 16px; background: var(--brand); display: flex; align-items: center; justify-content: center; }
+.selo-txt { flex: 1; font-size: 24px; line-height: 1.4; color: var(--on-accent); }
+.stats { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px; }
+.stat { background: var(--brand); border-radius: 24px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; }
+.stat-ico { width: 72px; height: 72px; border-radius: 16px; background: var(--brand-raised); display: flex; align-items: center; justify-content: center; }
+.stat-body { display: flex; flex-direction: column; gap: 8px; }
+.stat-num { font-size: 64px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; color: var(--accent); }
+.stat-cap { font-size: 24px; line-height: 1.4; color: var(--on-brand-3); }
+
+/* 3 · Serviços */
+.svc-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; row-gap: 36px; }
+.svc { display: flex; gap: 24px; align-items: flex-start; }
+.ico-box { width: 72px; height: 72px; flex-shrink: 0; border-radius: 16px; background: var(--brand); display: flex; align-items: center; justify-content: center; }
+.ico-box-alt { background: var(--accent); }
+.svc-txt { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.svc-t { font-size: 28px; font-weight: 600; line-height: 1.2; color: var(--brand); }
+
+/* 4 · Obras realizadas */
+.obras-split { flex: 1; min-height: 0; display: flex; gap: 64px; }
+.obras-intro { width: 438px; display: flex; flex-direction: column; gap: 40px; }
+.obras-grid { align-self: flex-start; display: grid; grid-template-columns: repeat(2, 569px); grid-template-rows: 320px 320px; column-gap: 24px; row-gap: 24px; }
+.obra { position: relative; width: 569px; height: 320px; border-radius: 20px; overflow: hidden; }
+.obra-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.obra-scrim { position: absolute; left: 0; top: 100px; width: 569px; height: 220px; background: linear-gradient(180deg, rgba(var(--brand-rgb),0) 0%, rgba(var(--brand-rgb),0.62) 42%, rgba(var(--brand-rgb),0.95) 100%); }
+.obra-info { position: absolute; left: 24px; top: 193px; width: 521px; height: 107px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
+.obra-tipo { font-size: 24px; font-weight: 600; letter-spacing: 2px; line-height: 1.2; color: var(--accent); }
+.obra-nome { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--on-brand); }
+.obra-meta { font-size: 24px; line-height: 1.3; color: var(--on-brand-2); }
+
+/* Espaço da logo do cliente (fundo branco padroniza logos de fundos diferentes) */
+.logo-chip { position: absolute; left: 20px; top: 20px; width: 132px; height: 64px; box-sizing: border-box; padding: 6px; background: var(--surface); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.chip-logo { width: 120px; height: 52px; object-fit: contain; }
+.logo-chip-lg .chip-logo { width: 156px; height: 68px; }
+.logo-chip-sm .chip-logo { width: 102px; height: 46px; }
+.chip-mono { background: var(--brand); }
+.chip-mono-light { background: var(--surface); }
+.chip-mono-light .mono-txt { color: var(--brand); }
+.mono-txt { font-size: 24px; font-weight: 700; letter-spacing: 2px; line-height: 1; color: var(--accent); }
+.logo-chip-lg { width: 168px; height: 80px; }
+.logo-chip-sm { left: 16px; top: 16px; width: 112px; height: 56px; padding: 5px; border-radius: 10px; }
+
+/* 5 · Cases */
+.case-photo { position: relative; width: 538px; height: 303px; border-radius: 20px; overflow: hidden; }
+.case-id { display: flex; flex-direction: column; gap: 6px; }
+.case-name { font-size: 40px; font-weight: 700; line-height: 1.15; letter-spacing: -0.5px; color: var(--brand); }
+.case-meta { font-size: 24px; line-height: 1.3; color: var(--muted); }
+
+/* 6 · Empresas */
+.emp-grid { display: grid; grid-template-columns: repeat(4, 398px); column-gap: 24px; row-gap: 28px; }
+.tile { display: flex; flex-direction: column; gap: 14px; }
+.tile-photo { position: relative; width: 398px; height: 224px; border-radius: 16px; overflow: hidden; }
+.tile-img { position: absolute; left: 0; top: 0; width: 398px; height: 224px; object-fit: cover; }
+.tile-txt { display: flex; flex-direction: column; gap: 2px; }
+.tile-name { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--brand); }
+.tile-meta { font-size: 24px; line-height: 1.3; color: var(--muted); }
+
+/* 7 · Como trabalhamos */
+.steps { display: flex; gap: 32px; }
+.step { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.step-top { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.step-num { width: 72px; height: 72px; flex-shrink: 0; border-radius: 36px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.step-n { font-size: 28px; font-weight: 700; line-height: 1; color: var(--on-accent); }
+.step-line { flex: 1; height: 3px; margin-right: -16px; border-radius: 2px; background: var(--line-2); }
+.step-t { font-size: 28px; font-weight: 600; line-height: 1.2; color: var(--brand); }
+.panel { background: var(--brand); border-radius: 24px; padding: 40px 48px; display: flex; gap: 48px; }
+.vrule { width: 2px; background: var(--brand-line); }
+.warranty { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.war-row { display: flex; gap: 48px; }
+.war { flex: 1; display: flex; align-items: center; gap: 24px; }
+.war-num { font-size: 40px; font-weight: 700; line-height: 1.2; color: var(--accent); }
+.war-cap { font-size: 24px; line-height: 1.4; color: var(--on-brand-3); }
+
+/* 8 · Depoimentos e estrutura */
+.col-half { width: 800px; display: flex; flex-direction: column; gap: 40px; }
+.col-half-r { gap: 32px; }
+.quotes { display: flex; flex-direction: column; gap: 24px; }
+.quote-card { background: var(--surface); border: 2px solid var(--line); border-radius: 24px; padding: 32px 40px; display: flex; flex-direction: column; gap: 16px; }
+.quote-txt { font-size: 28px; font-style: italic; line-height: 1.5; color: var(--brand); }
+.author { display: flex; align-items: center; gap: 16px; }
+.avatar { width: 64px; height: 64px; flex-shrink: 0; box-sizing: border-box; border-radius: 32px; border: 2px dashed var(--line-strong); background: var(--tint); }
+.author-txt { display: flex; flex-direction: column; }
+.author-name { font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--brand); }
+.author-city { font-size: 24px; line-height: 1.3; color: var(--muted); }
+.fachada { width: 800px; height: 450px; box-sizing: border-box; border: 3px dashed var(--line-strong); border-radius: 24px; background: var(--tint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.fachada-t { font-size: 28px; font-weight: 600; color: var(--brand); }
+.fachada-s { font-size: 24px; color: var(--muted); }
+
+/* 9 · Contato */
+.closing { justify-content: center; }
+.scrim-close { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(90deg, rgba(var(--brand-rgb),0.97) 0%, rgba(var(--brand-rgb),0.9) 45%, rgba(var(--brand-rgb),0.55) 75%, rgba(var(--brand-rgb),0.4) 100%); }
+.close-col { width: 1100px; display: flex; flex-direction: column; gap: 48px; }
+.close-logo { width: 206px; height: 96px; }
+.close-msg { display: flex; flex-direction: column; gap: 16px; }
+.close-title { font-size: 64px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; color: var(--on-brand); }
+.close-sub { font-size: 28px; line-height: 1.4; color: var(--accent); }
+.qr-card { position: absolute; left: 1352px; top: 277px; width: 440px; box-sizing: border-box; background: var(--surface); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.qr-box { width: 376px; height: 376px; box-sizing: border-box; border: 3px dashed var(--line-strong); border-radius: 16px; background: var(--bg); padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.qr-img { width: 336px; height: 336px; object-fit: contain; }
+.qr-t { font-size: 28px; font-weight: 700; color: var(--brand); }
+.qr-s { font-size: 24px; line-height: 1.4; text-align: center; color: var(--muted); }
+.qr-cap { font-size: 24px; font-weight: 600; line-height: 1.4; text-align: center; color: var(--brand); }
+
+
+/* Chamada para ação (como trabalhamos) */
+.cta { align-items: center; justify-content: space-between; }
+.cta-txt { display: flex; flex-direction: column; gap: 12px; }
+.cta-title { font-size: 40px; font-weight: 600; line-height: 1.2; color: var(--on-brand); }
+
+/* Foto da equipe (estrutura) */
+.equipe { width: 800px; height: 450px; border-radius: 24px; object-fit: cover; }
+
+/* Indicadores (cases) */
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; border-top: 2px solid var(--line); padding-top: 32px; }
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi-num { font-size: 64px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; color: var(--brand); font-variant-numeric: tabular-nums; }
+.kpi-cap { font-size: 24px; line-height: 1.4; color: var(--body); }
+.kpis-sm { border-top: none; padding-top: 0; }
+.kpis-sm .kpi-num { font-size: 40px; letter-spacing: -0.5px; }
+
+/* 5 · Case ABC */
+.abc-split { flex: 1; min-height: 0; display: flex; gap: 64px; }
+.abc-left { flex: 1; display: flex; flex-direction: column; gap: 40px; }
+.abc-card { flex: 1; background: var(--bg); border-radius: 24px; padding: 48px; display: flex; flex-direction: column; }
+.abc-top { display: flex; align-items: center; gap: 32px; }
+.abc-logo { width: 240px; height: 112px; flex-shrink: 0; box-sizing: border-box; padding: 12px; background: var(--surface); border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+.abc-logo-img { width: 216px; height: 88px; object-fit: contain; }
+.abc-id { display: flex; flex-direction: column; gap: 6px; }
+.abc-l { font-size: 24px; font-weight: 600; letter-spacing: 3px; line-height: 1.2; color: var(--secondary); }
+.abc-v { font-size: 28px; font-weight: 500; line-height: 1.3; color: var(--brand); }
+.reel { position: relative; width: 446px; height: 792px; flex-shrink: 0; border-radius: 32px; overflow: hidden; }
+.reel-img { position: absolute; left: 0; top: 0; width: 446px; height: 792px; object-fit: cover; }
+.reel-scrim { position: absolute; left: 0; top: 372px; width: 446px; height: 420px; background: linear-gradient(180deg, rgba(var(--brand-rgb),0) 0%, rgba(var(--brand-rgb),0.72) 45%, rgba(var(--brand-rgb),0.95) 100%); }
+.reel-tag { position: absolute; left: 28px; top: 28px; width: 136px; box-sizing: border-box; padding: 8px 16px; border-radius: 24px; background: rgba(var(--brand-rgb),0.72); font-size: 24px; font-weight: 600; letter-spacing: 2px; line-height: 1.2; text-align: center; color: var(--on-brand); }
+.reel-play { position: absolute; left: 163px; top: 296px; width: 120px; height: 120px; box-sizing: border-box; padding-left: 8px; border-radius: 60px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.reel-info { position: absolute; left: 28px; top: 594px; width: 390px; height: 170px; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; }
+.reel-title { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--on-brand); }
+.reel-qr-row { display: flex; align-items: center; gap: 16px; }
+.reel-qr { width: 104px; height: 104px; flex-shrink: 0; border: 8px solid var(--surface); border-radius: 10px; background: var(--surface); }
+.reel-qr-txt { flex: 1; font-size: 24px; line-height: 1.35; color: var(--on-brand-2); }
+
+/* 6 · Cases em linha */
+.cases-col { display: flex; flex-direction: column; gap: 24px; }
+.case-row { display: flex; background: var(--surface); border-radius: 24px; overflow: hidden; }
+.case-row .case-photo { border-radius: 0; }
+.case-body { flex: 1; padding: 40px 48px; display: flex; flex-direction: column; justify-content: space-between; }
+
+/* Botão WhatsApp (como trabalhamos) */
+.cta-pill { display: flex; align-items: center; gap: 24px; background: var(--accent); border-radius: 60px; padding: 16px 48px 16px 16px; }
+.cta-ico { width: 80px; height: 80px; flex-shrink: 0; border-radius: 40px; background: var(--brand); display: flex; align-items: center; justify-content: center; }
+.cta-pt { display: flex; flex-direction: column; gap: 2px; }
+.cta-l { font-size: 24px; font-weight: 600; letter-spacing: 3px; line-height: 1.1; color: var(--on-accent-2); }
+.cta-num { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -0.5px; color: var(--on-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Contatos (slide final) */
+.contacts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 28px; }
+.ct { display: flex; align-items: center; gap: 20px; }
+.ct-wide { grid-column: span 2; }
+.ct-ico { width: 56px; height: 56px; flex-shrink: 0; border-radius: 16px; background: rgba(var(--accent-rgb),0.14); display: flex; align-items: center; justify-content: center; }
+.ct-t { display: flex; flex-direction: column; gap: 2px; }
+.ct-l { font-size: 24px; line-height: 1.2; color: var(--on-brand-4); }
+.ct-v { font-size: 28px; font-weight: 500; line-height: 1.3; color: var(--on-brand); font-variant-numeric: tabular-nums; }
+.ct-ddd { color: var(--on-brand-4); }
+
+/* Economia prevista (case ABC) */
+.abc-econ { display: flex; flex-direction: column; gap: 4px; }
+.econ-num { font-size: 96px; font-weight: 700; line-height: 1.05; letter-spacing: -2px; color: var(--brand); font-variant-numeric: tabular-nums; }
+.econ-cap { font-size: 28px; line-height: 1.3; color: var(--body); }
+
+/* 9 · Equipe */
+.team { justify-content: flex-end; }
+.scrim-team { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(180deg, rgba(var(--brand-rgb),0) 0%, rgba(var(--brand-rgb),0.05) 42%, rgba(var(--brand-rgb),0.78) 70%, rgba(var(--brand-rgb),0.97) 100%); }
+.team-txt { display: flex; flex-direction: column; gap: 16px; }
+.team-title { font-size: 64px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; color: var(--on-brand); }
+.team-lead { width: 1100px; font-size: 28px; line-height: 1.45; color: var(--on-brand-2); }
+.roles { display: flex; gap: 16px; margin-top: 16px; }
+.role { font-size: 24px; font-weight: 500; line-height: 1.2; color: var(--on-brand); padding: 12px 24px; border: 2px solid rgba(var(--accent-rgb),0.7); border-radius: 32px; }
+
+/* 10 · Depoimentos */
+.dep-row { flex: 1; min-height: 0; display: flex; gap: 32px; }
+.dep-card { flex: 1; display: flex; background: var(--surface); border-radius: 24px; overflow: hidden; }
+.dep-photo { width: 320px; height: 100%; flex-shrink: 0; object-fit: cover; }
+.dep-body { flex: 1; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+.dep-quote { font-size: 28px; font-style: italic; line-height: 1.5; color: var(--brand); }
+.dep-author { display: flex; flex-direction: column; gap: 2px; }
+.dep-name { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--brand); }
+.dep-meta { font-size: 24px; line-height: 1.3; color: var(--muted); }
+.dep-qr-row { display: flex; align-items: center; gap: 16px; border-top: 2px solid var(--line); padding-top: 20px; }
+.dep-qr { width: 88px; height: 88px; flex-shrink: 0; }
+.dep-qr-txt { flex: 1; font-size: 24px; line-height: 1.35; color: var(--body); }
+
+/* Ícones: o traço usa currentColor; a cor vem do contêiner */
+.stat-ico, .selo-ico, .ico-box, .cta-ico, .ct-ico { color: var(--accent); }
+.ico-box-alt { color: var(--brand); }
+.ico svg, .stat-ico svg, .selo-ico svg, .ico-box svg, .cta-ico svg, .ct-ico svg { display: block; }
+
+/* Citação (aspas decorativas em --accent) */
+.quote-mark { color: var(--accent); }
+
+/* Marca em texto (use quando não houver logo em arquivo; troque por <img> com a logo real) */
+.wordmark { font-size: 32px; font-weight: 700; letter-spacing: 4px; line-height: 1; color: var(--brand); }
+.wordmark-lg { font-size: 48px; letter-spacing: 6px; }
+.on-brand-wordmark, .wordmark-on-brand { color: var(--on-brand); }
