@@ -1,6 +1,6 @@
 ---
 name: sys-deck
-description: Gera apresentações, slides, decks, portfólios e propostas 16:9 (1920×1080) em HTML com design system próprio (hierarquia tipográfica, grade de 8px, cards, ícones de traço, números em destaque, fotos 16:9), cores 100% trocáveis por tema, e exporta PDF com links clicáveis, sem blocos cinza no iPhone, comprimido e verificado. Use quando pedirem para criar, adaptar, migrar ou exportar uma apresentação/pptx/deck/portfólio/proposta, aplicar as cores de uma marca ou de uma biblioteca de UI num deck, ou quando o PDF de uma apresentação não baixa, fica pesado ou os links não funcionam no celular.
+description: Gera apresentações, slides, decks, portfólios e propostas 16:9 (1920×1080) em HTML com design system próprio (hierarquia tipográfica, grade de 8px, cards, ícones de traço, números em destaque, fotos 16:9), cores 100% trocáveis por tema, e exporta PDF e PPTX com links clicáveis, sem blocos cinza no iPhone, comprimidos e verificados. Use quando pedirem para criar, adaptar, migrar ou exportar uma apresentação/pptx/deck/portfólio/proposta, aplicar as cores de uma marca ou de uma biblioteca de UI num deck, ou quando o PDF/PPTX de uma apresentação não baixa, fica pesado ou os links não funcionam no celular.
 ---
 
 # sys-deck
@@ -8,10 +8,10 @@ description: Gera apresentações, slides, decks, portfólios e propostas 16:9 (
 Skill única de geração de apresentações da Systemica. Reúne três partes que antes eram separadas:
 
 1. **Design system dos slides**: estrutura, hierarquia, pesos, ícones e cards fixos; só as cores mudam, via arquivo de tema.
-2. **Exportação para PDF**: links clicáveis invisíveis, compatível com iPhone, comprimido, com verificação.
+2. **Exportação para PDF e PPTX**: links clicáveis invisíveis nos dois formatos, compatível com iPhone, comprimidos, com verificação.
 3. **Direção estética**: critério para escolher paleta, fonte e tom quando a marca não define o visual.
 
-Saída: `dist/deck.html` (navegável) e `dist/<slug>.pdf` (16:9, links clicáveis). **Não gera `.pptx` nativo**: o formato final é HTML e PDF.
+Saída: `dist/deck.html` (navegável), `dist/<slug>.pdf` (16:9, links clicáveis) e `dist/<slug>.pptx` (16:9, um slide por imagem em tela cheia, links clicáveis e o texto de cada slide nas notas). **No `.pptx` o texto não é editável**: para editar, mude o HTML e reexporte.
 Caminhos abaixo são relativos à pasta desta skill.
 
 ## Fluxo
@@ -30,7 +30,7 @@ Caminhos abaixo são relativos à pasta desta skill.
    Se o repositório já tem biblioteca de ícones (Lucide etc.), use a dele: o traço aqui é compatível (grade 24, 1.8px, pontas redondas).
 5. **Montar e olhar:** `python scripts/build_deck.py <pasta-do-deck>` gera `dist/deck.html`. Gere as imagens
    (`export_pdf.py --shots`) e **olhe cada slide** contra `references/checklist.md` antes de entregar.
-6. **Exportar o PDF** (abaixo) e **verificar**.
+6. **Exportar PDF e PPTX** (abaixo) e **verificar** os dois.
 
 ## Regras que não se negociam
 
@@ -44,23 +44,30 @@ Caminhos abaixo são relativos à pasta desta skill.
 - Texto ≥ 4.5:1 de contraste (3:1 só a partir de 44px). Texto sobre foto sempre com scrim em degradê (`--brand-rgb`).
 - Fotos sempre `object-fit: cover` num contêiner de proporção fixa (16:9). Logo de cliente dentro de **chip** de tamanho fixo
   com fundo que contraste com a logo; quem não tem logo usa **monograma** (`chip-mono`).
-- Dado que falta fica como `[placeholder]` visível durante a produção; **o PDF final não pode sair com placeholder** (cheque com `grep -R "\[" slides`).
+- Dado que falta fica como `[placeholder]` visível durante a produção; **o PDF/PPTX final não pode sair com placeholder** (cheque com `grep -R "\[" slides`).
 - Nunca inventar número, cliente, depoimento ou resultado. Dado ausente vira pergunta, não texto preenchido.
 
-## Exportar PDF
+## Exportar PDF e PPTX
 
-Pipeline: `dist/deck.html` → Chromium headless imprime cada `<section>` como uma página 1440×810 pt (16:9) →
+Uma única execução do `export_pdf.py` gera os dois formatos a partir de `dist/deck.html`.
+
+**PDF:** Chromium headless imprime cada `<section>` como uma página 1440×810 pt (16:9) →
 anota áreas clicáveis (`/Link` + `/URI`, sem borda, 6px de folga) → regrava com `pikepdf` (xref limpo) → comprime imagens → verifica.
+
+**PPTX:** cada `<section>` vira uma captura 1920×1080 posta em tela cheia num slide 16:9; os mesmos links viram retângulos
+transparentes clicáveis (hiperlink do PowerPoint/Keynote) e o texto do slide vai para as notas (busca e acessibilidade).
+Com `--compress` as capturas viram JPEG q85 e o arquivo fica bem menor. O texto **não é editável** no `.pptx`.
 
 ```bash
 pip install -r requirements.txt && playwright install chromium                  # uma vez
 python scripts/build_deck.py <deck>                                             # gera dist/deck.html
-python scripts/export_pdf.py <deck>/dist/deck.html --out <deck>/dist/NOME.pdf \
+python scripts/export_pdf.py <deck>/dist/deck.html --out <deck>/dist/NOME.pdf --pptx <deck>/dist/NOME.pptx \
        --links <deck>/links.json --shots <deck>/dist/png --compress
 python scripts/verify_pdf.py <deck>/dist/NOME.pdf --pages N --links M --max-mb 6
+python scripts/verify_pptx.py <deck>/dist/NOME.pptx --slides N --links M --max-mb 25
 ```
 
-`build_deck.py <deck> --pdf` faz a exportação direto. Para usar o Chrome já instalado: `export CHROME_PATH=/caminho/do/chrome`.
+`build_deck.py <deck> --export` monta o HTML e gera PDF + PPTX de uma vez (`--pdf` é alias). Para usar o Chrome já instalado: `export CHROME_PATH=/caminho/do/chrome`.
 QR code com conferência de leitura: `python scripts/make_qr.py "<url>" qr.png`.
 
 ### links.json
@@ -82,8 +89,9 @@ Receitas e comportamento no celular: `references/pdf-links.md`. O visual **não 
 2. Animações (`.anim`) são desligadas na impressão pelo próprio `build_deck.py` (media print).
 3. A fonte da marca precisa estar disponível ao imprimir (Google Fonts exige internet; ou `@font-face` com arquivo local). Confira no PNG.
 4. Arquivo pesado não baixa nem anexa em alguns apps. Alvo ≤ 6 MB: `--compress` (JPEG q78, ≤ 1400px) e fotos de origem já em ~1600×900.
-5. Sempre rode `verify_pdf.py` (páginas, links, 16:9, `qpdf --check`) e **abra o PDF no celular** antes de enviar.
-6. Entregue o PDF com nome sem caracteres especiais (`Portfolio-Marca-2026.pdf`).
+5. Sempre rode `verify_pdf.py` (páginas, links, 16:9, `qpdf --check`) e `verify_pptx.py` (slides, 16:9, links) e **abra os dois no celular/PowerPoint** antes de enviar.
+6. Entregue os arquivos com nome sem caracteres especiais (`Portfolio-Marca-2026.pdf` e `.pptx`).
+7. O `.pptx` pesa mais que o PDF (imagens por slide). Alvo ≤ 25 MB; use `--compress`.
 
 ### Se algo der errado
 
@@ -91,7 +99,7 @@ Receitas e comportamento no celular: `references/pdf-links.md`. O visual **não 
 |---|---|---|
 | Bloco cinza no iPhone atrás de card/logo | sombra/blur (SMask) | remover do CSS, reexportar |
 | "Object count exceeds trailer size" ao anexar links | xref do pypdf | já tratado (regravação com pikepdf) |
-| PDF não baixa | tamanho grande ou app do usuário | `--compress`; alternativa: link do HTML publicado |
+| PDF/PPTX não baixa | tamanho grande ou app do usuário | `--compress`; alternativa: link do HTML publicado |
 | Texto com fonte errada | fonte não carregou | `networkidle`/fonte local; ver PNG |
 | Área clicável deslocada | seletor pegou elemento oculto/fora do slide | conferir `--shots` e o seletor; `nth` |
 | Página extra em branco | `section` maior que 1080px | reduzir conteúdo; manter `overflow:hidden` |
@@ -108,5 +116,5 @@ Quando já existe um deck com cores fixas: (1) liste as cores usadas (`grep -ohE
 - `assets/base.css`: toda a estrutura (sem cores). `assets/themes/`: `theme-referencia.css` (original), `theme-template.css`, `theme-demo-grafite.css` (prova de troca).
 - `assets/example-deck/`: deck de 7 slides pronto para copiar (capa, sobre+números, serviços, fotos, cases, etapas+CTA, contato), com dados fictícios.
 - `references/`: `principles.md`, `tokens.md`, `components.md`, `layouts.md`, `adapt-to-ui-repo.md`, `checklist.md`, `aesthetic-direction.md`, `pdf-links.md`, `ios-pdf-gotchas.md`.
-- `scripts/`: `build_deck.py`, `check_contrast.py`, `scan_repo_tokens.py`, `export_pdf.py`, `verify_pdf.py`, `make_qr.py`.
+- `scripts/`: `build_deck.py`, `check_contrast.py`, `scan_repo_tokens.py`, `export_pdf.py` (PDF + PPTX), `verify_pdf.py`, `verify_pptx.py`, `make_qr.py`.
 - `requirements.txt`: dependências Python do export.

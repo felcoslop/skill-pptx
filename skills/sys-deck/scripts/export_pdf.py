@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Exporta o deck HTML (dist/deck.html) para PDF 16:9 (1920×1080 px = 1440×810 pt) com
 links clicáveis invisíveis, sem camadas de sombra (bug de cinza no iPhone) e opcionalmente comprimido.
+Com --pptx gera também um .pptx 16:9 (slides como imagem em tela cheia + áreas clicáveis + texto do slide nas notas).
 
 Uso:
-  python export_pdf.py dist/deck.html --out dist/deck.pdf [--links links.json] [--shots dist/png] [--compress]
+  python export_pdf.py dist/deck.html --out dist/deck.pdf [--pptx dist/deck.pptx] [--links links.json] [--shots dist/png] [--compress]
 
-Requisitos:  pip install playwright pypdf pikepdf pillow   &&   playwright install chromium
+Requisitos:  pip install playwright pypdf pikepdf pillow python-pptx   &&   playwright install chromium
   (ou use o Chrome instalado: export CHROME_PATH=/caminho/do/chrome)
 
 links.json:
@@ -119,16 +120,56 @@ def compress(pdf_path, max_w=1400, q=78):
     os.replace(pdf_path + ".c", pdf_path)
     return changed
 
+def build_pptx(shots_dir, boxes, urls, texts, out, jpeg=False):
+    """Um slide por imagem 1920×1080 em tela cheia; links viram retângulos transparentes clicáveis."""
+    from pptx import Presentation
+    from pptx.util import Emu
+    from pptx.dml.color import RGBColor
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.oxml.ns import qn
+    from lxml import etree
+    from PIL import Image
+    EMU = 12192000 // PAGE_W_PX                     # 13,333 in de largura; 6350 EMU por px
+    prs = Presentation(); prs.slide_width = Emu(PAGE_W_PX * EMU); prs.slide_height = Emu(PAGE_H_PX * EMU)
+    blank = prs.slide_layouts[6]
+    n = 0
+    for i, text in enumerate(texts):
+        png = os.path.join(shots_dir, f"slide-{i+1:02d}.png")
+        img = png
+        if jpeg:                                    # --compress: JPEG q85 deixa o arquivo bem menor
+            img = png[:-4] + ".jpg"; Image.open(png).convert("RGB").save(img, "JPEG", quality=85, optimize=True)
+        s = prs.slides.add_slide(blank)
+        pic = s.shapes.add_picture(img, 0, 0, prs.slide_width, prs.slide_height)
+        pic._element.nvPicPr.cNvPr.set("descr", text[:250])
+        for b in [x for x in boxes if x["page"] == i]:
+            x0 = max(0, b["x"] - PAD); y0 = max(0, b["y"] - PAD)
+            x1 = min(PAGE_W_PX, b["x"] + b["w"] + PAD); y1 = min(PAGE_H_PX, b["y"] + b["h"] + PAD)
+            r = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Emu(int(x0 * EMU)), Emu(int(y0 * EMU)),
+                                   Emu(int((x1 - x0) * EMU)), Emu(int((y1 - y0) * EMU)))
+            r.line.fill.background()
+            r.fill.solid(); r.fill.fore_color.rgb = RGBColor(255, 255, 255)
+            clr = r._element.spPr.find(qn("a:solidFill")).find(qn("a:srgbClr"))
+            etree.SubElement(clr, qn("a:alpha")).set("val", "0")     # transparente, mas ainda clicável
+            r.shadow.inherit = False
+            r.click_action.hyperlink.address = urls.get(b["url"], b["url"]); n += 1
+        s.notes_slide.notes_text_frame.text = text
+    prs.save(out)
+    return n
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("html"); ap.add_argument("--out", required=True)
+    ap.add_argument("html"); ap.add_argument("--out", required=True); ap.add_argument("--pptx")
     ap.add_argument("--links"); ap.add_argument("--shots"); ap.add_argument("--compress", action="store_true")
     a = ap.parse_args()
+    import tempfile
     from playwright.sync_api import sync_playwright
     html_path = Path(a.html).resolve()
     lint(html_path.read_text(encoding="utf-8"))
     cfg = json.loads(Path(a.links).read_text(encoding="utf-8")) if a.links else {"urls": {}, "rules": []}
     raw = str(Path(a.out).with_suffix(".raw.pdf"))
+    tmp_shots = tempfile.TemporaryDirectory() if (a.pptx and not a.shots) else None
+    shots = a.shots or (tmp_shots.name if tmp_shots else None)
+    texts = []
     with sync_playwright() as p:
         kw = {}
         if os.environ.get("CHROME_PATH"): kw["executable_path"] = os.environ["CHROME_PATH"]
@@ -140,16 +181,21 @@ def main():
         pg.evaluate("document.fonts.ready")
         pg.wait_for_timeout(400)
         boxes = collect(pg, cfg["rules"])
-        if a.shots:
-            os.makedirs(a.shots, exist_ok=True)
+        if shots:
+            os.makedirs(shots, exist_ok=True)
+            texts = pg.evaluate(r"[...document.querySelectorAll('body > section')].map(s => s.innerText.replace(/\s*\n\s*/g, '\n').trim())")
             for i, s in enumerate(pg.query_selector_all("body > section")):
-                s.screenshot(path=os.path.join(a.shots, f"slide-{i+1:02d}.png"), animations="disabled")
+                s.screenshot(path=os.path.join(shots, f"slide-{i+1:02d}.png"), animations="disabled")
         pg.pdf(path=raw, width=f"{PAGE_W_PX}px", height=f"{PAGE_H_PX}px", print_background=True, prefer_css_page_size=True)
         b.close()
     n = attach_links(raw, a.out, boxes, cfg["urls"]); os.remove(raw)
     c = compress(a.out) if a.compress else 0
     size = os.path.getsize(a.out) / 1e6
     print(f"ok: {a.out}  {size:.1f} MB · {n} links" + (f" · {c} imagens recomprimidas" if a.compress else ""))
+    if a.pptx:
+        k = build_pptx(shots, boxes, cfg["urls"], texts, a.pptx, jpeg=a.compress)
+        print(f"ok: {a.pptx}  {os.path.getsize(a.pptx) / 1e6:.1f} MB · {len(texts)} slides · {k} links")
+    if tmp_shots: tmp_shots.cleanup()
 
 if __name__ == "__main__":
     main()

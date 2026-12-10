@@ -2,7 +2,7 @@
 """Monta o deck: junta tema + base.css + slides/*.html em UM arquivo dist/deck.html.
 
 Uso:
-  python build_deck.py <pasta-do-deck> [--theme caminho/theme-x.css] [--pdf]
+  python build_deck.py <pasta-do-deck> [--theme caminho/theme-x.css] [--export]
 
 <pasta-do-deck> contém:
   deck.json          {"title","lang","theme","fonts","order":[ids...]}
@@ -12,7 +12,7 @@ Uso:
 Atalhos nos slides:
   {{icon:nome}}  ou  {{icon:nome:40}}   -> SVG de traço (assets/icons.json), cor = currentColor
   {{n}}                                  -> número do slide com 2 dígitos (rodapé)
-Com --pdf chama export_pdf.py (mesma pasta).
+Com --export (ou --pdf) chama export_pdf.py e gera PDF + PPTX em dist/.
 """
 import json, re, sys, argparse, subprocess
 from pathlib import Path
@@ -58,7 +58,7 @@ def icon_svg(paths, name, size):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("deck"); ap.add_argument("--theme"); ap.add_argument("--pdf", action="store_true")
+    ap.add_argument("deck"); ap.add_argument("--theme"); ap.add_argument("--export", "--pdf", dest="export", action="store_true")
     a = ap.parse_args()
     root = Path(a.deck).resolve()
     cfg = json.loads((root / "deck.json").read_text(encoding="utf-8"))
@@ -95,10 +95,11 @@ def main():
     out = root / "dist"; out.mkdir(exist_ok=True)
     (out / "deck.html").write_text(html, encoding="utf-8")
     print(f"ok: {out/'deck.html'}  ({len(body)} slides, tema {theme.name})")
-    if a.pdf:
+    if a.export:
         exp = SKILL / "scripts" / "export_pdf.py"
         links = root / "links.json"
-        cmd = [sys.executable, str(exp), str(out / "deck.html"), "--out", str(out / f"{cfg.get('slug','deck')}.pdf")]
+        cmd = [sys.executable, str(exp), str(out / "deck.html"), "--out", str(out / f"{cfg.get('slug','deck')}.pdf"),
+               "--pptx", str(out / f"{cfg.get('slug','deck')}.pptx")]
         if links.is_file(): cmd += ["--links", str(links)]
         subprocess.check_call(cmd)
 

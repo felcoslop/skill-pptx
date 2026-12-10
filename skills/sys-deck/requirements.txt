@@ -4,3 +4,4 @@ pikepdf
 pillow
 qrcode
 opencv-python-headless
+python-pptx

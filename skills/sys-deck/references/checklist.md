@@ -17,3 +17,5 @@
 - [ ] PDF com a mesma contagem de páginas dos slides; links clicáveis conferidos (`verify_pdf.py`).
 - [ ] Tamanho do PDF razoável (≤ 6–8 MB para enviar por WhatsApp/e-mail; senão `--compress`).
 - [ ] Abri o PDF no celular (iPhone/Android): sem blocos cinza, links funcionam.
+- [ ] PPTX com a mesma contagem de slides e links (`verify_pptx.py`); abri no PowerPoint/Keynote/Google Slides e os links funcionam.
+- [ ] Tamanho do PPTX razoável (≤ 25 MB; senão `--compress`). O texto do `.pptx` não é editável: ajustes são feitos no HTML.
