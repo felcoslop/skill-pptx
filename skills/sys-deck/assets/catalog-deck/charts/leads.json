@@ -1,0 +1,28 @@
+{
+ "type": "line",
+ "labels": [
+  "Jan",
+  "Fev",
+  "Mar",
+  "Abr",
+  "Mai",
+  "Jun"
+ ],
+ "series": [
+  {
+   "name": "Leads",
+   "values": [
+    120,
+    150,
+    148,
+    190,
+    230,
+    260
+   ]
+  }
+ ],
+ "on": "dark",
+ "highlight": 5,
+ "height": 440,
+ "width": 880
+}

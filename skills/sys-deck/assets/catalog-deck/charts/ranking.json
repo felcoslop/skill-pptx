@@ -1,0 +1,24 @@
+{
+ "type": "hbar",
+ "labels": [
+  "Indústria",
+  "Comércio",
+  "Serviços",
+  "Saúde",
+  "Agro"
+ ],
+ "series": [
+  {
+   "name": "Projetos",
+   "values": [
+    42,
+    31,
+    15,
+    7,
+    5
+   ]
+  }
+ ],
+ "highlight": 0,
+ "width": 960
+}

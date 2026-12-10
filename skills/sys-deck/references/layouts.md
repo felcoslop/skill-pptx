@@ -1,5 +1,7 @@
 # Receitas de layout (1920×1080)
 
+> Receitas do portfólio. Para os demais tipos de slide, use `catalog.md`.
+
 Área útil: 1664×824 (padding 128). Com rodapé: 1664×792 (`pad-foot`). Todos os slides de conteúdo começam por `.head` (eyebrow + título) no topo.
 
 | Receita | Marcação-chave | Medidas |

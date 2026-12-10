@@ -1,0 +1,28 @@
+{
+  "title": "Catálogo de slides (dados fictícios)",
+  "slug": "catalogo",
+  "lang": "pt-BR",
+  "theme": "themes/theme-referencia.css",
+  "fonts": "https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap",
+  "order": [
+    "capa",
+    "agenda",
+    "divisoria",
+    "frase",
+    "numeros",
+    "pilares",
+    "grafico-barras",
+    "grafico-rosca",
+    "grafico-linha",
+    "grafico-ranking",
+    "comparacao",
+    "tabela",
+    "linha-do-tempo",
+    "imagem-texto",
+    "equipe",
+    "planos",
+    "clientes",
+    "etapas",
+    "contato"
+  ]
+}

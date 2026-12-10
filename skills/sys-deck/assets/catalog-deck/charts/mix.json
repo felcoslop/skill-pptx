@@ -1,0 +1,23 @@
+{
+ "type": "donut",
+ "labels": [
+  "Residencial",
+  "Comercial",
+  "Rural"
+ ],
+ "series": [
+  {
+   "name": "Mix",
+   "values": [
+    55,
+    30,
+    15
+   ]
+  }
+ ],
+ "center": {
+  "value": "100%",
+  "label": "da carteira"
+ },
+ "height": 440
+}

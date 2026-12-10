@@ -12,6 +12,7 @@ Uso:
 Atalhos nos slides:
   {{icon:nome}}  ou  {{icon:nome:40}}   -> SVG de traço (assets/icons.json), cor = currentColor
   {{n}}                                  -> número do slide com 2 dígitos (rodapé)
+  {{chart:nome}}                         -> gráfico SVG gerado de <deck>/charts/nome.json (ver make_chart.py)
 Com --export (ou --pdf) chama export_pdf.py e gera PDF + PPTX em dist/.
 """
 import json, re, sys, argparse, subprocess
@@ -19,6 +20,8 @@ from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
 ASSETS = SKILL / "assets"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import make_chart
 
 PAGE_CSS = """
 * { margin: 0; }
@@ -81,6 +84,11 @@ def main():
             if name not in icons: sys.exit(f"ícone desconhecido: {name} (veja assets/icons.json)")
             return icon_svg(icons[name], name, size)
         h = re.sub(r"\{\{icon:([a-z0-9-]+)(?::(\d+))?\}\}", rep, h)
+        def chart(m):
+            f = root / "charts" / f"{m.group(1)}.json"
+            if not f.is_file(): sys.exit(f"slides/{sid}.html: gráfico '{m.group(1)}' não encontrado (crie {f.relative_to(root)})")
+            return make_chart.render(json.loads(f.read_text(encoding="utf-8")))
+        h = re.sub(r"\{\{chart:([a-z0-9_-]+)\}\}", chart, h)
         body.append(h)
 
     fonts = cfg.get("fonts", "")

@@ -1,5 +1,7 @@
 # Os 8 princípios de UX/UI aplicados aos slides
 
+> Versão resumida. A versão completa, com números e testes, está em `design-rules.md` (leia aquela primeiro).
+
 Cada princípio vira regra concreta no sistema. Se uma decisão de layout não se apoia em pelo menos um deles, refaça.
 
 1. **Hierarquia visual** — três níveis por slide e só: eyebrow (24px/600/caixa-alta/letter-spacing 3px, cor `--secondary`

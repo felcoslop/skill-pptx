@@ -1,0 +1,23 @@
+{
+ "type": "bar",
+ "labels": [
+  "2022",
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "series": [
+  {
+   "name": "Receita",
+   "values": [
+    12.4,
+    18.9,
+    25.3,
+    31.8
+   ]
+  }
+ ],
+ "decimals": 1,
+ "highlight": 3,
+ "height": 440
+}

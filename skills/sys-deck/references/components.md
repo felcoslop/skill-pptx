@@ -1,5 +1,7 @@
 # Componentes (classes de `assets/base.css`)
 
+> Componentes do portfólio. Os componentes genéricos (gráficos, KPIs, comparação, tabela, planos...) e a tabela "tipo de conteúdo → template" estão em `catalog.md`.
+
 Copie a marcação de `assets/example-deck/slides/*.html`. Convenções: `.anim` + `style="--i:N"` dá a entrada escalonada;
 `.grow` empurra o que vem depois para o fim da coluna; marcadores `lk-*` não têm estilo (servem de alvo para links no PDF).
 
